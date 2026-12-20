@@ -87,7 +87,10 @@ class Hijri:
     @classmethod
     def today(cls) -> "Hijri":
         """Construct Hijri object from today's date."""
-        return Gregorian.today().to_hijri()
+        today = Gregorian.today().to_hijri()
+        if cls is Hijri:
+            return today
+        return cls(*today.datetuple(), validate=False)
 
     @property
     def year(self) -> int:

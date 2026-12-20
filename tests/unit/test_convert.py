@@ -57,6 +57,14 @@ class TestHijri:
     def test_today(self):
         assert Hijri.today().to_gregorian() == Gregorian.today()
 
+    def test_today_preserves_subclass(self):
+        class CustomHijri(Hijri):
+            pass
+
+        today = CustomHijri.today()
+        assert type(today) is CustomHijri
+        assert today == Hijri.today()
+
     def test_year(self):
         assert self.hijri_date.year == 1410
 
