@@ -5,10 +5,9 @@ https://www.sphinx-doc.org/en/master/usage/configuration.html
 """
 
 import sys
+import tomllib
 
 from pathlib import Path
-
-import tomllib
 
 
 # Load project configuration from pyproject.toml
