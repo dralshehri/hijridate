@@ -3,6 +3,7 @@
 import datetime
 
 from bisect import bisect
+from typing import Self
 
 from hijridate import helpers, locales, ummalqura
 
@@ -75,7 +76,7 @@ class Hijri:
         return 0 if self_date == other_date else 1 if self_date > other_date else -1
 
     @classmethod
-    def fromisoformat(cls, date_string: str) -> "Hijri":
+    def fromisoformat(cls, date_string: str) -> Self:
         """Construct Hijri object from an ISO formatted Hijri date.
 
         Args:
@@ -85,7 +86,7 @@ class Hijri:
         return cls(year, month, day)
 
     @classmethod
-    def today(cls) -> "Hijri":
+    def today(cls) -> Self:
         """Construct Hijri object from today's date."""
         return cls(*Gregorian.today().to_hijri().datetuple(), validate=False)
 
@@ -227,7 +228,7 @@ class Gregorian(datetime.date):
     __slots__ = ()
 
     @classmethod
-    def fromdate(cls, date_object: datetime.date) -> "Gregorian":
+    def fromdate(cls, date_object: datetime.date) -> Self:
         """Construct Gregorian object from a Python date object.
 
         Args:
