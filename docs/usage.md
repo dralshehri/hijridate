@@ -48,10 +48,10 @@ For standardized date representation:
 >>> from hijridate import Hijri, Gregorian
 
 # Parse and convert ISO format
->>> Hijri.fromisoformat('1403-02-17').to_gregorian().isoformat()
+>>> Hijri.fromisoformat("1403-02-17").to_gregorian().isoformat()
 '1982-12-02'
 
->>> Gregorian.fromisoformat('1982-12-02').to_hijri().isoformat()
+>>> Gregorian.fromisoformat("1982-12-02").to_hijri().isoformat()
 '1403-02-17'
 ```
 
@@ -82,7 +82,7 @@ For standardized date representation:
 >>> hijri.dmyformat()
 '17/02/1403'
 
->>> hijri.dmyformat('.', padding=False)
+>>> hijri.dmyformat(".", padding=False)
 '17.2.1403'
 ```
 
@@ -127,7 +127,7 @@ HijriDate's Gregorian objects inherit all standard `datetime.date` functionality
 Hijri(1403, 2, 17)
 
 # Use standard strftime formatting
->>> Gregorian(1982, 12, 2).strftime('%A, %B %d, %Y')
+>>> Gregorian(1982, 12, 2).strftime("%A, %B %d, %Y")
 'Thursday, December 02, 1982'
 
 # Access all datetime.date methods
@@ -157,27 +157,27 @@ HijriDate provides multilingual support for date representation:
 >>> hijri = Hijri(1403, 2, 17)
 
 # Arabic localization
->>> hijri.month_name('ar')
+>>> hijri.month_name("ar")
 'صفر'
 
->>> hijri.day_name('ar')
+>>> hijri.day_name("ar")
 'الخميس'
 
->>> hijri.notation('ar')
+>>> hijri.notation("ar")
 'هـ'
 
 # Bangla localization
->>> hijri.month_name('bn')
+>>> hijri.month_name("bn")
 'সফর'
 
->>> hijri.day_name('bn')
+>>> hijri.day_name("bn")
 'বৃহস্পতিবার'
 
 # Turkish localization
->>> hijri.month_name('tr')
+>>> hijri.month_name("tr")
 'Safer'
 
->>> hijri.day_name('tr')
+>>> hijri.day_name("tr")
 'Perşembe'
 ```
 
@@ -214,7 +214,7 @@ True
 Comparisons are type-safe and will raise appropriate errors:
 
 ```pycon
->>> Hijri.fromisoformat('1403-02-17') > '1402-02-17'
+>>> Hijri.fromisoformat("1403-02-17") > "1402-02-17"
 Traceback (most recent call last):
     ...
 TypeError: '>' not supported between instances of 'Hijri' and 'str'
@@ -316,6 +316,7 @@ Bypassing validation does not guarantee accuracy of conversion. This approach is
 ```python
 from hijridate import Gregorian
 
+
 def safe_convert_to_hijri(year, month, day):
     """Safely convert Gregorian date to Hijri with error handling."""
     try:
@@ -327,6 +328,7 @@ def safe_convert_to_hijri(year, month, day):
     except OverflowError as e:
         print(f"Date out of range: {e}")
         return None
+
 
 # Usage
 result = safe_convert_to_hijri(2024, 1, 1)
@@ -351,7 +353,7 @@ def generate_calendar(filename):
     start_date = date(*start)
     end_date = date(*end)
 
-    with open(filename, mode='w', newline='') as file:
+    with open(filename, mode="w", newline="") as file:
         calendar_writer = csv.writer(file)
         calendar_writer.writerow(["jdn", "hy", "hm", "hd", "gy", "gm", "gd"])
 
@@ -365,7 +367,7 @@ def generate_calendar(filename):
             row_date += timedelta(days=1)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     generate_calendar("ummalqura-calendar.csv")
 ```
 
