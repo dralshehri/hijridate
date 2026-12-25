@@ -12,10 +12,10 @@ HijriDate provides reliable date conversion based on official sources, including
 
 <!-- start badges -->
 
-[![Release Status](https://img.shields.io/badge/release-pass-success)][release] [![Coverage Status](https://img.shields.io/badge/coverage-100%25-success)][coverage] [![PyPI Downloads](https://static.pepy.tech/badge/hijri-converter)][downloads] [![PyPI Version](https://img.shields.io/pypi/v/hijridate)][pypi-version] [![Conda Version](https://img.shields.io/conda/vn/conda-forge/hijridate)][conda-version] [![Package License](https://img.shields.io/github/license/dralshehri/hijridate)][license] [![Package DOI](https://img.shields.io/badge/doi-10.5281%2Fzenodo.11200950-blue) ][doi]
+[![Release Status](https://img.shields.io/github/actions/workflow/status/dralshehri/hijridate/pypi-release.yml?label=release)][release] [![Checks Status](https://img.shields.io/github/actions/workflow/status/dralshehri/hijridate/code-checks.yml?branch=main&label=checks)][checks] [![PyPI Downloads](https://static.pepy.tech/badge/hijri-converter)][downloads] [![PyPI Version](https://img.shields.io/pypi/v/hijridate)][pypi-version] [![Conda Version](https://img.shields.io/conda/vn/conda-forge/hijridate)][conda-version] [![Package License](https://img.shields.io/github/license/dralshehri/hijridate)][license] [![Package DOI](https://img.shields.io/badge/doi-10.5281%2Fzenodo.11200950-blue) ][doi]
 
 [release]: https://github.com/dralshehri/hijridate/releases/latest
-[coverage]: https://github.com/dralshehri/hijridate/releases/latest
+[checks]: https://github.com/dralshehri/hijridate/actions/workflows/code-checks.yml
 [downloads]: https://pepy.tech/project/hijri-converter
 [pypi-version]: https://pypi.python.org/pypi/hijridate
 [conda-version]: https://anaconda.org/conda-forge/hijridate
