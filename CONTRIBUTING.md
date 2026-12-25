@@ -85,6 +85,8 @@ To create a new release, ensure you're on the `main` branch with all changes com
 bash release.sh <major|minor|patch>
 ```
 
+Pushing the version tag starts the release workflow. Approve its `pypi` deployment on GitHub to publish to PyPI and create the GitHub release.
+
 ## Need Help?
 
 - Review the [GitHub documentation](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests) on forking and pull requests
