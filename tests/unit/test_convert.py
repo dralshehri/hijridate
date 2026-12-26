@@ -1,3 +1,5 @@
+import re
+
 from datetime import date
 
 import pytest
@@ -57,9 +59,20 @@ class TestHijri:
     def test_fromisoformat_arabic_indic_digits(self):
         assert Hijri.fromisoformat("١٤١٠-٠٨-١٣") == self.hijri_date
 
-    @pytest.mark.parametrize("value", ["1_410-08-13", "1410-+8-13", "1410-08- 3"])
-    def test_fromisoformat_rejects_non_decimal_fields(self, value):
-        with pytest.raises(ValueError, match="Invalid isoformat string"):
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "1_410-08-13",
+            "1410-+8-13",
+            "1410-08- 3",
+            "1410-8-13",
+            "1410-08",
+            "1410-08-13\n",
+        ],
+    )
+    def test_fromisoformat_rejects_invalid_format(self, value):
+        message = f"Invalid isoformat string: {value!r}"
+        with pytest.raises(ValueError, match=rf"^{re.escape(message)}\Z"):
             Hijri.fromisoformat(value)
 
     def test_today(self):

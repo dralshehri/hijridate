@@ -1,6 +1,7 @@
 """Main module of the HijriDate package."""
 
 import datetime
+import re
 
 from bisect import bisect
 from typing import Self
@@ -82,11 +83,10 @@ class Hijri:
         Args:
             date_string: Hijri date in ISO format ``YYYY-MM-DD``.
         """
-        parts = date_string.split("-")
-        if not all(part.isdecimal() for part in parts):
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_string):
             message = f"Invalid isoformat string: {date_string!r}"
             raise ValueError(message)
-        year, month, day = map(int, parts)
+        year, month, day = map(int, date_string.split("-"))
         return cls(year, month, day)
 
     @classmethod
