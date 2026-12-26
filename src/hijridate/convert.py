@@ -82,7 +82,11 @@ class Hijri:
         Args:
             date_string: Hijri date in ISO format ``YYYY-MM-DD``.
         """
-        year, month, day = map(int, date_string.split("-"))
+        parts = date_string.split("-")
+        if not all(part.isdecimal() for part in parts):
+            message = f"Invalid isoformat string: {date_string!r}"
+            raise ValueError(message)
+        year, month, day = map(int, parts)
         return cls(year, month, day)
 
     @classmethod
