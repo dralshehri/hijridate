@@ -109,7 +109,7 @@ For standardized date representation:
 30
 
 >>> hijri.year_length()
-355
+354
 ```
 
 ### Gregorian Integration
@@ -285,11 +285,11 @@ Bypassing validation does not guarantee accuracy of conversion. This approach is
 >>> hijri = Hijri(1403, 2, 17)
 >>> jdn = hijri.to_julian()
 >>> jdn
-2445334
+2445306
 
 >>> gregorian = Gregorian(1982, 12, 2)
 >>> gregorian.to_julian()
-2445334
+2445306
 ```
 
 ### Working with Weekdays
