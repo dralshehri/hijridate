@@ -2,7 +2,7 @@
 
 from typing import ClassVar, Literal
 
-Language = Literal["en", "ar", "bn", "tr"]
+Language = Literal["en", "ar", "bn", "tr", "fr"]
 
 _locale_map: dict[str, type["Locale"]] = {}
 
@@ -242,3 +242,48 @@ class TurkishLocale(Locale):
     )
     notation = "Hicri"
     gregorian_notation = "Miladi"
+
+
+class FrenchLocale(Locale):
+    """A French Locale object represents French locale-specific data."""
+
+    language_tag = "fr"
+    month_names = (
+        "mouharram",
+        "safar",
+        "rabia al awal",
+        "rabia ath-thani",
+        "joumada al oula",
+        "joumada ath-thania",
+        "rajab",
+        "chaabane",
+        "ramadan",
+        "chawwal",
+        "dhou al qi'da",
+        "dhou al-hijja",
+    )
+    gregorian_month_names = (
+        "janvier",
+        "février",
+        "mars",
+        "avril",
+        "mai",
+        "juin",
+        "juillet",
+        "août",
+        "septembre",
+        "octobre",
+        "novembre",
+        "décembre",
+    )
+    day_names = (
+        "lundi",
+        "mardi",
+        "mercredi",
+        "jeudi",
+        "vendredi",
+        "samedi",
+        "dimanche",
+    )
+    notation = "AH"
+    gregorian_notation = "ap. J.-C."
