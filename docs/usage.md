@@ -148,6 +148,7 @@ HijriDate provides multilingual support for date representation:
 - **Arabic** (`ar`) - العربية
 - **Bangla** (`bn`) - বাংলা
 - **Turkish** (`tr`) - Türkçe
+- **French** (`fr`) - Français
 
 ### Multilingual Examples
 
@@ -179,6 +180,13 @@ HijriDate provides multilingual support for date representation:
 
 >>> hijri.day_name("tr")
 'Perşembe'
+
+# French localization
+>>> hijri.month_name("fr")
+'safar'
+
+>>> hijri.day_name("fr")
+'jeudi'
 ```
 
 ## Date Comparisons

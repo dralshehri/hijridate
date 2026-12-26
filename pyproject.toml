@@ -28,6 +28,7 @@ classifiers = [
   "Natural Language :: Arabic",
   "Natural Language :: Bengali",
   "Natural Language :: English",
+  "Natural Language :: French",
   "Natural Language :: Turkish",
   "Operating System :: OS Independent",
   "Programming Language :: Python",
