@@ -6,6 +6,14 @@ This project follows [PEP 440](https://peps.python.org/pep-0440/) semantic versi
 - **MINOR** (e.g., `2.5.0` → `2.6.0`) — New features that are backward compatible
 - **PATCH** (e.g., `2.5.0` → `2.5.1`) — Bug fixes and small improvements
 
+## Unreleased
+
+- Dropped support for Python 3.10, and added support for Python 3.15
+- Improved type hints of constructors to return the subclass type
+- Fixed `Hijri.today()` returning a `Hijri` object when called on a subclass
+- Fixed incorrect output of two usage examples in the documentation
+- Updated development tools and workflows
+
 ## 2.6.0 - 2026-01-06
 
 - Dropped support for Python 3.8 and 3.9, and added support for Python 3.13 and 3.14
