@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from typing import get_args
 
 import pytest
@@ -61,3 +62,24 @@ class TestGettingLocale:
     def test_unsupported_language(self):
         with pytest.raises(ValueError, match="unsupported language: xy"):
             locales.get_locale("xy")
+
+
+@pytest.mark.parametrize(
+    ("get_name", "names"),
+    [
+        (locales.EnglishLocale().month_name, locales.EnglishLocale.month_names),
+        (
+            locales.EnglishLocale().gregorian_month_name,
+            locales.EnglishLocale.gregorian_month_names,
+        ),
+        (locales.EnglishLocale().day_name, locales.EnglishLocale.day_names),
+    ],
+)
+def test_locale_names_use_one_based_indexes(
+    get_name: Callable[[int], str], names: tuple[str, ...]
+) -> None:
+    assert get_name(1) == names[0]
+    assert get_name(len(names)) == names[-1]
+    for index in (0, -1, len(names) + 1):
+        with pytest.raises(IndexError):
+            get_name(index)

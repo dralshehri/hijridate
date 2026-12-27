@@ -23,6 +23,14 @@ def get_locale(name: str) -> "Locale":
     return locale_cls()
 
 
+def _get_name(names: tuple[str, ...], number: int) -> str:
+    """Look up a one-based month or weekday without wrapping negative indexes."""
+    if not 1 <= number <= len(names):
+        message = f"number must be in 1-{len(names)}, got {number}"
+        raise IndexError(message)
+    return names[number - 1]
+
+
 class Locale:
     """A Locale object represents locale-specific data and functionality."""
 
@@ -45,7 +53,7 @@ class Locale:
         Args:
             month: month of year, in range 1-12.
         """
-        return self.month_names[month - 1]
+        return _get_name(self.month_names, month)
 
     def gregorian_month_name(self, month: int) -> str:
         """Return the month name for a specified Gregorian month of the year.
@@ -53,7 +61,7 @@ class Locale:
         Args:
             month: month of year, in range 1-12.
         """
-        return self.gregorian_month_names[month - 1]
+        return _get_name(self.gregorian_month_names, month)
 
     def day_name(self, day: int) -> str:
         """Return the day name for a specified day of the week.
@@ -61,7 +69,7 @@ class Locale:
         Args:
             day: day of week, where Monday is 1 and Sunday is 7.
         """
-        return self.day_names[day - 1]
+        return _get_name(self.day_names, day)
 
 
 class EnglishLocale(Locale):
