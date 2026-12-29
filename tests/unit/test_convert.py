@@ -104,6 +104,8 @@ class TestHijri:
     def test_dmyformat(self):
         assert self.hijri_date.dmyformat() == "13/08/1410"
         assert self.hijri_date.dmyformat(padding=False) == "13/8/1410"
+        assert Hijri(1445, 8, 5).dmyformat() == "05/08/1445"
+        assert Hijri(1445, 8, 5).dmyformat(padding=False) == "5/8/1445"
         assert self.hijri_date.dmyformat(separator=".") == "13.08.1410"
 
     def test_year_length(self):
@@ -209,6 +211,8 @@ class TestGregorian:
     def test_dmyformat(self):
         assert self.gregorian_date.dmyformat() == "10/03/1990"
         assert self.gregorian_date.dmyformat(padding=False) == "10/3/1990"
+        assert Gregorian(2024, 3, 5).dmyformat() == "05/03/2024"
+        assert Gregorian(2024, 3, 5).dmyformat(padding=False) == "5/3/2024"
         assert self.gregorian_date.dmyformat(separator=".") == "10.03.1990"
 
     def test_month_name(self):
