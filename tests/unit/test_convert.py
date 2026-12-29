@@ -209,6 +209,7 @@ class TestGregorian:
     def test_dmyformat(self):
         assert self.gregorian_date.dmyformat() == "10/03/1990"
         assert self.gregorian_date.dmyformat(padding=False) == "10/3/1990"
+        assert Gregorian(2024, 3, 5).dmyformat(padding=False) == "5/3/2024"
         assert self.gregorian_date.dmyformat(separator=".") == "10.03.1990"
 
     def test_month_name(self):
