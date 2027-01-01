@@ -6,7 +6,7 @@ This project follows [PEP 440](https://peps.python.org/pep-0440/) semantic versi
 - **MINOR** (e.g., `2.5.0` → `2.6.0`) — New features that are backward compatible
 - **PATCH** (e.g., `2.5.0` → `2.5.1`) — Bug fixes and small improvements
 
-## Unreleased
+## 2.8.0 - 2027-01-01
 
 This version is faster and validates input more strictly. Compared with 2.7.0, constructing a `Hijri` object is about 2x faster and a round-trip conversion is about 1.3x faster, on all supported Python versions. Details are as follows:
 
