@@ -22,7 +22,7 @@ The package is tested against all 55,991 days in the supported range (1343-1500 
 | Package   | Correct Conversions | Total Tested | Accuracy |
 | --------- | ------------------: | -----------: | -------: |
 | HijriDate |              55,991 |       55,991 |   100.0% |
-| ummalqura |              51,249 |       55,991 |    91.5% |
+| ummalqura |              51,293 |       55,991 |    91.6% |
 
 **Note**: The ummalqura package accepts dates in 1343-1355 AH but produces incorrect conversions for this period, as it lacks verified data for these years.
 
@@ -30,12 +30,12 @@ The package is tested against all 55,991 days in the supported range (1343-1500 
 
 ## Performance
 
-Benchmark environment: Python 3.14, 1M iterations, best of 5 runs.
+Benchmark environment: Python 3.15, 1M iterations, best of 5 runs.
 
 | Package   | Time per conversion\* | Relative speed | 1M conversions |
 | --------- | --------------------: |---------------:| -------------: |
-| HijriDate |                1.6 μs |     ~7x faster |           1.6s |
-| ummalqura |               10.8 μs |             1x |          10.8s |
+| HijriDate |               1.25 μs |   ~7.5x faster |          1.25s |
+| ummalqura |               9.44 μs |             1x |          9.44s |
 
 \*Two-way conversion (Hijri→Gregorian→Hijri)
 
@@ -43,12 +43,12 @@ Benchmark environment: Python 3.14, 1M iterations, best of 5 runs.
 # HijriDate
 uv run python -m timeit -s 'from hijridate import Hijri, Gregorian' \
   -n 1000000 -r 5 'Hijri(1402, 10, 15).to_gregorian(); Gregorian(1982, 8, 4).to_hijri()'
-1000000 loops, best of 5: 1.63 usec per loop
+1000000 loops, best of 5: 1.25 usec per loop
 
 # ummalqura
 uv run python -m timeit -s 'from ummalqura.hijri import Umalqurra' \
   -n 1000000 -r 5 'Umalqurra().hijri_to_gregorian(1402, 10, 15); Umalqurra().gegorean_to_hijri(1982, 8, 4)'
-1000000 loops, best of 5: 10.8 usec per loop
+1000000 loops, best of 5: 9.44 usec per loop
 ```
 
 ## Features
@@ -64,4 +64,4 @@ Beyond performance and accuracy, HijriDate provides comprehensive functionality 
 | Hashable Objects     |     Yes      |      No      |
 | Type Annotations     |     Yes      |      No      |
 | Test Coverage        |     100%     |      0%      |
-| Internationalization | 4 languages  |     None     |
+| Internationalization | 5 languages  |     None     |
