@@ -9,6 +9,8 @@ from hijridate.ummalqura import GREGORIAN_RANGE, HIJRI_RANGE
 
 h_min, h_max = HIJRI_RANGE
 g_min, g_max = GREGORIAN_RANGE
+h_min_iso = "-".join([f"{i:02}" for i in h_min])
+h_max_iso = "-".join([f"{i:02}" for i in h_max])
 g_min_iso = "-".join([f"{i:02}" for i in g_min])
 g_max_iso = "-".join([f"{i:02}" for i in g_max])
 
@@ -204,6 +206,64 @@ class TestHijri:
     def test_invalid_day_or_month(self, datetuple, err_message):
         with pytest.raises(ValueError, match=err_message):
             Hijri(*datetuple, validate=True)
+
+    @pytest.mark.parametrize(
+        ("datetuple", "expected"),
+        [
+            ((1433, 12, 30), (2012, 11, 15)),
+            ((1433, 12, 0), (2012, 10, 16)),
+            ((1433, 13, 1), (2012, 11, 15)),
+            ((1433, 0, 17), (2011, 11, 13)),
+            ((1343, 1, 1), (1924, 8, 1)),
+            ((1500, 12, 30), (2077, 11, 16)),
+        ],
+    )
+    def test_unvalidated_date_rolls_over(self, datetuple, expected):
+        hijri = Hijri(*datetuple, validate=False)
+        assert hijri.to_gregorian().datetuple() == expected
+
+    @pytest.mark.parametrize(
+        "datetuple",
+        [
+            (1, 1, 1),
+            (1300, 1, 1),
+            (1342, 12, 0),
+            (1342, 12, 1),
+            (1343, 0, 30),
+            (1343, 1, 0),
+            (1500, 12, 31),
+            (1500, 13, 0),
+            (1500, 12, 70),
+            (1501, 1, 1),
+            (1501, 2, 1),
+        ],
+    )
+    def test_unvalidated_date_out_of_range(self, datetuple):
+        hijri = Hijri(*datetuple, validate=False)
+        err_message = f"date must be in '{h_min_iso}'-'{h_max_iso}', got '"
+        with pytest.raises(OverflowError, match=err_message):
+            hijri.to_julian()
+        with pytest.raises(OverflowError, match=err_message):
+            hijri.to_gregorian()
+
+    @pytest.mark.parametrize(
+        "datetuple",
+        [(1342, 12, 1), (1343, 0, 1), (1500, 13, 1), (1501, 1, 1)],
+    )
+    def test_unvalidated_month_out_of_range(self, datetuple):
+        hijri = Hijri(*datetuple, validate=False)
+        err_message = f"date must be in '{h_min_iso}'-'{h_max_iso}', got '"
+        with pytest.raises(OverflowError, match=err_message):
+            hijri.month_length()
+
+    @pytest.mark.parametrize("year", [1, 1300, 1342, 1501, 1600])
+    def test_unvalidated_year_out_of_range(self, year):
+        hijri = Hijri(year, 1, 1, validate=False)
+        err_message = f"date must be in '{h_min_iso}'-'{h_max_iso}', got '"
+        with pytest.raises(OverflowError, match=err_message):
+            hijri.month_length()
+        with pytest.raises(OverflowError, match=err_message):
+            hijri.year_length()
 
 
 @pytest.fixture(scope="class")
