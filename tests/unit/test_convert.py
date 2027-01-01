@@ -159,6 +159,14 @@ class TestHijri:
         Hijri(year, month, day, validate=True)
 
     @pytest.mark.parametrize(
+        "datetuple",
+        [(1403.0, 2, 17), (1403, 2.0, 17), (1403, 2, 17.0), (1403, 2, 17.5)],
+    )
+    def test_rejects_float_date_fields(self, datetuple):
+        with pytest.raises(TypeError):
+            Hijri(*datetuple)
+
+    @pytest.mark.parametrize(
         ("datetuple", "err_message"),
         [
             (
