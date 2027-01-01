@@ -33,12 +33,15 @@ class Hijri:
     __slots__ = "_day", "_month", "_year"
 
     def __init__(self, year: int, month: int, day: int, *, validate: bool = True):
-        self._year = index(year) if validate else year
-        self._month = index(month) if validate else month
-        self._day = index(day) if validate else day
-
         if validate:
+            self._year = index(year)
+            self._month = index(month)
+            self._day = index(day)
             self._check_date()
+        else:
+            self._year = year
+            self._month = month
+            self._day = day
 
     def __repr__(self) -> str:
         class_name = self.__class__.__name__
@@ -195,20 +198,21 @@ class Hijri:
 
     def _check_date(self) -> None:
         """Check date values if within valid range."""
+        year, month, day = self._year, self._month, self._day
         # check year
-        min_year, max_year = (d[0] for d in ummalqura.HIJRI_RANGE)
-        if not min_year <= self.year <= max_year:
-            message = f"year must be in {min_year}-{max_year}, got '{self.year}'"
+        (min_year, _, _), (max_year, _, _) = ummalqura.HIJRI_RANGE
+        if not min_year <= year <= max_year:
+            message = f"year must be in {min_year}-{max_year}, got '{year}'"
             raise OverflowError(message)
         # check month
         max_months = 12
-        if not 1 <= self.month <= max_months:
-            message = f"month must be in 1-{max_months}, got '{self.month}'"
+        if not 1 <= month <= max_months:
+            message = f"month must be in 1-{max_months}, got '{month}'"
             raise ValueError(message)
         # check day
         month_length = self.month_length()
-        if not 1 <= self.day <= month_length:
-            message = f"day must be in 1-{month_length} for month, got '{self.day}'"
+        if not 1 <= day <= month_length:
+            message = f"day must be in 1-{month_length} for month, got '{day}'"
             raise ValueError(message)
 
     def _year_indexes(self) -> tuple[int, int]:
