@@ -10,6 +10,8 @@ from typing import Self
 from hijridate import helpers, locales, ummalqura
 
 _ISO_FORMAT = re.compile(r"\d{4}-\d{2}-\d{2}")
+_MIN_YEAR, _MAX_YEAR = (date[0] for date in ummalqura.HIJRI_RANGE)
+_MAX_MONTH = 12
 
 
 class Hijri:
@@ -34,14 +36,24 @@ class Hijri:
 
     def __init__(self, year: int, month: int, day: int, *, validate: bool = True):
         if validate:
-            self._year = index(year)
-            self._month = index(month)
-            self._day = index(day)
-            self._check_date()
-        else:
-            self._year = year
-            self._month = month
-            self._day = day
+            year = index(year)
+            month = index(month)
+            day = index(day)
+            if not _MIN_YEAR <= year <= _MAX_YEAR:
+                message = f"year must be in {_MIN_YEAR}-{_MAX_YEAR}, got '{year}'"
+                raise OverflowError(message)
+            if not 1 <= month <= _MAX_MONTH:
+                message = f"month must be in 1-{_MAX_MONTH}, got '{month}'"
+                raise ValueError(message)
+            month_starts = ummalqura.MONTH_STARTS
+            position = (year - 1) * 12 + month - 1 - ummalqura.HIJRI_OFFSET
+            month_length = month_starts[position + 1] - month_starts[position]
+            if not 1 <= day <= month_length:
+                message = f"day must be in 1-{month_length} for month, got '{day}'"
+                raise ValueError(message)
+        self._year = year
+        self._month = month
+        self._day = day
 
     def __repr__(self) -> str:
         class_name = self.__class__.__name__
@@ -195,25 +207,6 @@ class Hijri:
         jdn = self.to_julian()
         ordinal = helpers.jdn_to_ordinal(jdn)
         return Gregorian.fromordinal(ordinal)
-
-    def _check_date(self) -> None:
-        """Check date values if within valid range."""
-        year, month, day = self._year, self._month, self._day
-        # check year
-        (min_year, _, _), (max_year, _, _) = ummalqura.HIJRI_RANGE
-        if not min_year <= year <= max_year:
-            message = f"year must be in {min_year}-{max_year}, got '{year}'"
-            raise OverflowError(message)
-        # check month
-        max_months = 12
-        if not 1 <= month <= max_months:
-            message = f"month must be in 1-{max_months}, got '{month}'"
-            raise ValueError(message)
-        # check day
-        month_length = self.month_length()
-        if not 1 <= day <= month_length:
-            message = f"day must be in 1-{month_length} for month, got '{day}'"
-            raise ValueError(message)
 
     def _year_indexes(self) -> tuple[int, int]:
         """Return year's first and last indexes in ummalqura month starts."""

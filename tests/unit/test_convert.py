@@ -166,6 +166,11 @@ class TestHijri:
         with pytest.raises(TypeError):
             Hijri(*datetuple)
 
+    def test_stores_integer_date_fields(self):
+        hijri = Hijri(1410, 8, day=True)
+        assert hijri.datetuple() == (1410, 8, 1)
+        assert type(hijri.day) is int
+
     @pytest.mark.parametrize(
         ("datetuple", "err_message"),
         [
@@ -192,6 +197,7 @@ class TestHijri:
         [
             ((1410, 0, 1), "month must be in 1-12, got '0'"),
             ((1410, 13, 1), "month must be in 1-12, got '13'"),
+            ((1410, 8, 0), "day must be in 1-29 for month, got '0'"),
             ((1410, 8, 30), "day must be in 1-29 for month, got '30'"),
         ],
     )
