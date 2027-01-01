@@ -6,6 +6,17 @@ This project follows [PEP 440](https://peps.python.org/pep-0440/) semantic versi
 - **MINOR** (e.g., `2.5.0` → `2.6.0`) — New features that are backward compatible
 - **PATCH** (e.g., `2.5.0` → `2.5.1`) — Bug fixes and small improvements
 
+## Unreleased
+
+This version is faster and validates input more strictly. Compared with 2.7.0, constructing a `Hijri` object is about 2x faster and a round-trip conversion is about 1.3x faster, on all supported Python versions. Details are as follows:
+
+- Added French language support ([#32](https://github.com/dralshehri/hijridate/pull/32) by [@safisaf5](https://github.com/safisaf5))
+- Fixed `Hijri.fromisoformat()` accepting malformed strings, which now raise `ValueError` ([#33](https://github.com/dralshehri/hijridate/pull/33) by [@guobingke](https://github.com/guobingke))
+- Fixed `Hijri` accepting a non-integer day, which now raises `TypeError` ([#36](https://github.com/dralshehri/hijridate/pull/36) by [@laoyuansu](https://github.com/laoyuansu))
+- Fixed unvalidated Hijri dates out of range returning a wrong date, which now raise `OverflowError`
+- Improved the speed of Hijri date validation and conversion
+- Updated documentation and benchmark figures
+
 ## 2.7.0 - 2026-12-26
 
 - Dropped support for Python 3.10, and added support for Python 3.15
