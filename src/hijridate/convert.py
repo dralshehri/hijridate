@@ -23,8 +23,9 @@ class Hijri:
         year: Hijri year.
         month: Hijri month.
         day: Hijri day.
-        validate: Whether to validate Hijri input or not. It's recommended
-            to keep the default for accurate conversion.
+        validate: Whether to validate Hijri input or not. Without
+            validation, a day or month beyond its limit rolls over into
+            the following month or year when the date is converted.
 
     Raises:
         TypeError: When a date component is not an integer.

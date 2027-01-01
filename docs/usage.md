@@ -270,17 +270,23 @@ OverflowError: year must be in 1343-1500, got '1600'
 
 ### Bypassing Validation
 
-For performance-critical applications, validation can be bypassed:
+Validation can be turned off to accept a date that is not in the calendar, such as day 30 of a month that has 29 days. The date then rolls over into the following month:
 
 ```pycon
 >>> from hijridate import Hijri
 
-# Skip validation for trusted input
->>> hijri = Hijri(1403, 2, 17, validate=False)
+# Dhu al-Hijjah 1433 has 29 days
+>>> Hijri(1433, 12, 30, validate=False).to_gregorian()
+Gregorian(2012, 11, 15)
+
+>>> Hijri(1434, 1, 1).to_gregorian()
+Gregorian(2012, 11, 15)
 ```
 
+Rolling over stays inside the supported range. If the month given, or the day it rolls to, is outside the range, converting the date raises `OverflowError`.
+
 ```{warning}
-Bypassing validation does not guarantee accuracy of conversion. This approach is only recommended for dates that have already been validated externally. Invalid dates may produce incorrect conversions or unexpected behavior.
+An unvalidated object keeps the values it was given and their types are not checked. `Hijri(1433, 12, 30, validate=False)` and `Hijri(1434, 1, 1)` convert to the same day but do not compare as equal. Only the conversion and weekday methods roll over; the others, such as `month_name()` and `month_length()`, use the values as given.
 ```
 
 ## Advanced Use Cases
