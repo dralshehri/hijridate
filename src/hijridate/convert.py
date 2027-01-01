@@ -9,6 +9,8 @@ from typing import Self
 
 from hijridate import helpers, locales, ummalqura
 
+_ISO_FORMAT = re.compile(r"\d{4}-\d{2}-\d{2}")
+
 
 class Hijri:
     """A Hijri object represents a date in lunar Hijri calendar.
@@ -85,7 +87,7 @@ class Hijri:
         Args:
             date_string: Hijri date in ISO format ``YYYY-MM-DD``.
         """
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_string):
+        if not _ISO_FORMAT.fullmatch(date_string):
             message = f"Invalid isoformat string: {date_string!r}"
             raise ValueError(message)
         year, month, day = map(int, date_string.split("-"))
