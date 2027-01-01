@@ -87,6 +87,8 @@ bash release.sh <major|minor|patch>
 
 Pushing the version tag starts the release workflow. Approve its `pypi` deployment on GitHub to publish to PyPI and create the GitHub release.
 
+The Zenodo upload follows the release workflow. If it fails, rerun its failed job. It continues from where the failed run stopped.
+
 ## Need Help?
 
 - Review the [GitHub documentation](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests) on forking and pull requests
