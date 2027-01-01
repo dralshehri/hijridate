@@ -4,6 +4,7 @@ import datetime
 import re
 
 from bisect import bisect
+from operator import index
 from typing import Self
 
 from hijridate import helpers, locales, ummalqura
@@ -20,6 +21,7 @@ class Hijri:
             to keep the default for accurate conversion.
 
     Raises:
+        TypeError: When a date component is not an integer.
         OverflowError: When ``year`` is out of supported Hijri range.
         ValueError: When ``month`` is not within the range of `1-12`.
         ValueError: When ``day`` is not within the range of
@@ -29,9 +31,9 @@ class Hijri:
     __slots__ = "_day", "_month", "_year"
 
     def __init__(self, year: int, month: int, day: int, *, validate: bool = True):
-        self._year = year
-        self._month = month
-        self._day = day
+        self._year = index(year) if validate else year
+        self._month = index(month) if validate else month
+        self._day = index(day) if validate else day
 
         if validate:
             self._check_date()
