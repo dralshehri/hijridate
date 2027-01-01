@@ -304,7 +304,12 @@ class Gregorian(datetime.date):
         year = years + 1
         month = months - (years * 12) + 1
         day = rjd - month_starts[index] + 1
-        return Hijri(year, month, day, validate=False)
+        # The values come from the table, so they need no validation.
+        hijri = Hijri.__new__(Hijri)
+        hijri._year = year
+        hijri._month = month
+        hijri._day = day
+        return hijri
 
     def _check_range(self) -> None:
         """Check if Gregorian date is within valid range."""
