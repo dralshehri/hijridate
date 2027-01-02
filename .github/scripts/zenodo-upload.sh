@@ -29,12 +29,26 @@ handle_error() {
 
 # Send one request to Zenodo, and print the response
 call() {
-  local label="$1"
+  local label="$1" body status=0
   shift
   sleep "$PAUSE"
   echo "$label" >&2
-  curl -sS --fail-with-body --retry 3 \
-    -H "Authorization: Bearer $ZENODO_ACCESS_TOKEN" "$@"
+  # A file holds only the last response, where a pipe would also get the refused ones
+  body=$(mktemp)
+  curl -sS --fail-with-body --retry 3 -o "$body" \
+    -H "Authorization: Bearer $ZENODO_ACCESS_TOKEN" "$@" || status=$?
+  if [[ $status -ne 0 ]]; then
+    cat "$body" >&2
+  else
+    cat "$body"
+  fi
+  rm -f "$body"
+  return "$status"
+}
+
+# List the release files, leaving out hidden ones such as the build tool's .gitignore
+release_files() {
+  find dist -maxdepth 1 -type f ! -name '.*' | sort
 }
 
 # Validate arguments and environment
@@ -50,7 +64,7 @@ if [[ ! -f CITATION.cff ]]; then
   handle_error "run script from a directory holding CITATION.cff"
 fi
 
-if [[ -z "$(find dist -maxdepth 1 -type f 2>/dev/null)" ]]; then
+if [[ -z "$(release_files 2>/dev/null)" ]]; then
   handle_error "put the release files in 'dist'"
 fi
 
@@ -65,6 +79,9 @@ fi
 # Find the latest deposition of the record
 concept=$(yq '.doi' CITATION.cff | awk -F'zenodo.' '{print $2}')
 latest=$(call "get latest deposition" -G -d "q=conceptrecid:$concept" "$API_URL" | jq '.[0]')
+if [[ "$latest" == "null" ]]; then
+  handle_error "no deposition found for the DOI in CITATION.cff"
+fi
 
 # Open a draft: a new version of a published deposition, or the one left by an earlier run
 if [[ "$(echo "$latest" | jq -r '.submitted')" == "true" ]]; then
@@ -72,16 +89,16 @@ if [[ "$(echo "$latest" | jq -r '.submitted')" == "true" ]]; then
     echo "version $version is already published: $(echo "$latest" | jq -r '.links.html')"
     exit 0
   fi
-  new_url=$(echo "$latest" | jq -r '.links.newversion')
-  draft_url=$(call "create a new version" -X POST "$new_url" | jq -r '.links.self')
+  new_url=$(echo "$latest" | jq -er '.links.newversion')
+  draft_url=$(call "create a new version" -X POST "$new_url" | jq -er '.links.self')
 else
-  draft_url=$(echo "$latest" | jq -r '.links.self')
+  draft_url=$(echo "$latest" | jq -er '.links.self')
   echo "continuing an existing draft"
 fi
 
 draft=$(call "read the draft" "$draft_url")
-files_url=$(echo "$draft" | jq -r '.links.files')
-publish_url=$(echo "$draft" | jq -r '.links.publish')
+files_url=$(echo "$draft" | jq -er '.links.files')
+publish_url=$(echo "$draft" | jq -er '.links.publish')
 
 # Update metadata content
 update=$(yq -o=json '.' CITATION.cff | jq -c '{
@@ -98,21 +115,21 @@ update=$(yq -o=json '.' CITATION.cff | jq -c '{
   custom: {"code:codeRepository": ."repository-code"}
 }')
 data=$(echo "$draft" | jq --argjson update "$update" -c '{metadata: .metadata} | .metadata += $update')
-call "update metadata" -X PUT -H "Content-Type: application/json" -d "$data" "$draft_url" -o /dev/null
+call "update metadata" -X PUT -H "Content-Type: application/json" -d "$data" "$draft_url" >/dev/null
 
 # Replace the files carried over from the previous version
 echo "$draft" | jq -r '.files[]?.links.self' | while read -r self; do
-  call "delete a previous file" -X DELETE "$self" -o /dev/null
+  call "delete a previous file" -X DELETE "$self" >/dev/null
 done
 
-find dist -maxdepth 1 -type f | sort | while read -r file; do
-  call "upload $(basename "$file")" -X POST -F "file=@$file" "$files_url" -o /dev/null
+release_files | while read -r file; do
+  call "upload $(basename "$file")" -X POST -F "file=@$file" "$files_url" >/dev/null
 done
 
 # Publish only a draft that holds this version and exactly the release files
 draft=$(call "read the draft" "$draft_url")
 uploaded=$(echo "$draft" | jq -r '[.files[].filename] | sort | join(" ")')
-expected=$(find dist -maxdepth 1 -type f -exec basename {} \; | sort | paste -sd " " -)
+expected=$(release_files | xargs -n 1 basename | sort | paste -sd " " -)
 
 if [[ "$(echo "$draft" | jq -r '.metadata.version')" != "$version" ]]; then
   handle_error "draft is not at version $version"
